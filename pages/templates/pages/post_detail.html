@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+  <h1>{{ object.titulo }}</h1>
+  <h3>{{ object.subtitulo }}</h3>
+  <hr>
+  <div>{{ object.cuerpo|safe }}</div>
+  <hr>
+  <a href="{% url 'posts' %}">Volver al listado</a>
+{% endblock %}

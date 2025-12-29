@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="card p-4 shadow-sm">
+    <h2>{% if object %}Editar{% else %}Crear nueva{% endif %} publicación</h2>
+    <hr>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            {{ form.as_p }}
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-success">Guardar publicación</button>
+            <a href="{% url 'posts' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

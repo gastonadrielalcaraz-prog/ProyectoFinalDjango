@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="text-center">
+    <h1 class="mb-4">Acerca de mí</h1>
+    <hr>
+    <div class="row align-items-center mt-4">
+        <div class="col-md-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="img-fluid rounded-circle shadow" alt="Mi foto" style="width: 200px;">
+        </div>
+        <div class="col-md-8 text-start">
+            <h3>¡Hola! Soy Gastón</h3>
+            <p class="lead">Bienvenido a mi proyecto final de Python & Django.</p>
+            <p>
+                Este CMS fue desarrollado como parte del curso de Coderhouse. 
+                Apliqué conceptos de Modelos, Vistas basadas en clases (CBV), 
+                formularios de usuario y diseño con Bootstrap.
+            </p>
+            <a href="{% url 'posts' %}" class="btn btn-primary">Ver mis publicaciones</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

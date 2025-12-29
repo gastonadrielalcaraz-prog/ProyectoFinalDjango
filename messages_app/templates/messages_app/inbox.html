@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mis Mensajes</h2>
+    <a href="{% url 'enviar_mensaje' %}" class="btn btn-primary">Redactar Nuevo</a>
+</div>
+
+<div class="list-group">
+    {% for m in mensajes %}
+        <div class="list-group-item list-group-item-action shadow-sm mb-2 rounded">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1 text-primary">De: {{ m.emisor.username }}</h5>
+                <small class="text-muted">{{ m.fecha|date:"d/m/Y H:i" }}</small>
+            </div>
+            <p class="mb-1">{{ m.contenido }}</p>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No tienes mensajes aún.</div>
+    {% endfor %}
+</div>
+{% endblock %}
